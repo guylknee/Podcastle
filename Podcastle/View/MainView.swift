@@ -105,8 +105,6 @@ private struct FloatingTitleView: UIViewRepresentable {
 struct PodcastItemView: View {
     var item:GroupedEpisodeList
     @EnvironmentObject var player:PodcastPlayer
-    @EnvironmentObject var transcriber:Transcriber
-    @State var showTranscriberAlert:Bool = false
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -127,23 +125,9 @@ struct PodcastItemView: View {
             Text("\(item.episode.link)").font(.footnote).foregroundColor(Color.gray).padding(.top, 8)
         }
         .onTapGesture {
-            if player.currentPodcast != item.episode && transcriber.working {
-                showTranscriberAlert = true
-            } else {
-                changeTo()
-            }
+            changeTo()
         }
         .animation(.none, value: UUID())
-        .alert(isPresented: $showTranscriberAlert) {
-            Alert(
-                title: Text("Transcribing in progress"),
-                message: Text("If you change Podcast, it will be stopped."),
-                primaryButton: .destructive(Text("Continue")) {
-                    changeTo()
-                },
-                secondaryButton: .cancel()
-            )
-        }
     }
     
     // A tap only makes this the current episode; playback is started from the
@@ -333,8 +317,6 @@ struct MainView: View {
     // the app full screen; otherwise it's the bottom sheet.
     @State private var hingeOpen = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    // Off by default; the one-time onboarding prompt turns it on.
-    @AppStorage(kBackgroundTranscriptionEnabledKey) var backgroundTranscriptionEnabled = false
     @AppStorage(kContinuePlayingEnabledKey) var continuePlayingEnabled = true
   
     var body: some View {
@@ -391,15 +373,6 @@ struct MainView: View {
                 break
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .openPlayerNotification)) { _ in
-            // The episode is already loaded; expand the player to show it.
-            showingPlayer = true
-            presentationDetent = .large
-        }
-        .onChange(of: backgroundTranscriptionEnabled) { _, enabled in
-            // Queue (or cancel) the background transcription request right away.
-            AppDelegate.scheduleTranscriptionRefresh()
-        }
     }
 
     private var podcastList: some View {
@@ -445,9 +418,6 @@ struct MainView: View {
             }) {
                 Label("Clear Cache", systemImage: "trash")
             }
-            Toggle(isOn: $backgroundTranscriptionEnabled) {
-                Label("Background Transcription", systemImage: "waveform.badge.mic")
-            }
             Toggle(isOn: $continuePlayingEnabled) {
                 Label("Continue Playing", systemImage: "forward.end.fill")
             }
@@ -489,15 +459,11 @@ private struct HingeDetector: ViewModifier {
 // layouts, which differ only in where they have to be attached (see body).
 private struct MainPresentations: ViewModifier {
     @EnvironmentObject var imageCache: ImageCache
-    @EnvironmentObject var subscriptions: Subscriptions
     @Binding var showingSearch: Bool
     @Binding var showingLog: Bool
     @Binding var showingFeedback: Bool
     @Binding var showingSubscriptions: Bool
     @Binding var showingClearCacheAlert: Bool
-    @State private var showBackgroundTranscriptionOnboarding = false
-    @AppStorage(kBackgroundTranscriptionEnabledKey) var backgroundTranscriptionEnabled = false
-    @AppStorage(kBackgroundTranscriptionOnboardingShownKey) private var backgroundTranscriptionOnboardingShown = false
 
     func body(content: Content) -> some View {
         content
@@ -525,23 +491,6 @@ private struct MainPresentations: ViewModifier {
                         imageCache.prune(true)
                     },
                     secondaryButton: .cancel())
-            }
-            .task(id: showingSearch) {
-                // Asked once, and only once there's a podcast to transcribe.
-                guard !showingSearch, !backgroundTranscriptionOnboardingShown,
-                      await subscriptions.podcastCount() > 0 else { return }
-                showBackgroundTranscriptionOnboarding = true
-            }
-            .alert("Background Transcription", isPresented: $showBackgroundTranscriptionOnboarding) {
-                Button("Enable") {
-                    backgroundTranscriptionEnabled = true
-                    backgroundTranscriptionOnboardingShown = true
-                }
-                Button("Not Now", role: .cancel) {
-                    backgroundTranscriptionOnboardingShown = true
-                }
-            } message: {
-                Text("Podcastle can now transcribe your podcasts in the background, and also provide a summary of the contents. Would you like to enable it?\n\nCaution: this will consume more battery, and you can always disable it later in the More menu.")
             }
     }
 }

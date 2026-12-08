@@ -353,8 +353,7 @@ extension PodcastShowEntity {
     }
 }
 
-// Indexed into Spotlight (see updateSiriIndex) with its summary and transcript,
-// so Siri can find "the episode where they talked about the borrow checker".
+// Indexed into Spotlight (see updateSiriIndex) so Siri can find episodes by title or show.
 @available(iOS 27.0, *)
 @AppEntity(schema: .audio.podcastEpisode)
 struct PodcastEpisodeEntity: IndexedEntity {
@@ -368,15 +367,6 @@ struct PodcastEpisodeEntity: IndexedEntity {
     var show: PodcastShowEntity?
     var releaseDate: Date?
     var duration: Double?
-
-    // The on-device summary, when there is one — also lets Siri answer "what's
-    // this episode about?" for the episode on screen.
-    @Property(title: "Summary", indexingKey: \.contentDescription)
-    var summary: String?
-
-    // Only filled in when indexing; too big to carry around in every query result.
-    @Property(title: "Transcript", indexingKey: \.textContent)
-    var transcript: String?
 
     var displayRepresentation: DisplayRepresentation {
         if let showName, !showName.isEmpty {
@@ -429,8 +419,6 @@ extension PodcastEpisodeEntity {
         self.show = PodcastShowEntity(id: info.feed, title: info.showName, showDescription: nil)
         self.releaseDate = info.date
         self.duration = info.duration > 0 ? info.duration : nil
-        self.summary = info.summary
-        self.transcript = nil
     }
 }
 
@@ -625,7 +613,7 @@ enum DiscoveredPodcasts {
 
 // MARK: - Spotlight index for Siri
 
-// Keeps Spotlight's copy of each episode (title, show, summary, transcript) current
+// Keeps Spotlight's copy of each episode (title, show) current
 // for Siri. Runs are coalesced and only changed episodes are re-sent.
 @MainActor
 func updateSiriIndex() {
@@ -639,9 +627,6 @@ private final class SiriEpisodeIndexer {
     static let shared = SiriEpisodeIndexer()
 
     private static let signaturesKey = "siriIndexSignatures"
-    // Spotlight caps how much text it keeps per item anyway; this keeps a
-    // multi-hour transcript from being sent whole.
-    private static let maxTranscriptLength = 200_000
 
     private var running: Task<Void, Never>?
     private var rerun = false
@@ -681,16 +666,9 @@ private final class SiriEpisodeIndexer {
         }
 
         let changed = candidates.filter { signatures[$0.info.audio] != $0.signature }
-        // Small batches, so one huge run doesn't hold every transcript in memory.
         for start in stride(from: 0, to: changed.count, by: 20) {
             let batch = changed[start..<min(start + 20, changed.count)]
-            var entities: [PodcastEpisodeEntity] = []
-            for candidate in batch {
-                let entity = PodcastEpisodeEntity(candidate.info)
-                entity.transcript = await subscriptions.siriTranscriptText(audio: candidate.info.audio)
-                    .map { String($0.prefix(Self.maxTranscriptLength)) }
-                entities.append(entity)
-            }
+            let entities = batch.map { PodcastEpisodeEntity($0.info) }
             do {
                 try await index.indexAppEntities(entities)
                 batch.forEach { signatures[$0.info.audio] = $0.signature }

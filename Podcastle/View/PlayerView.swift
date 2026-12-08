@@ -29,7 +29,6 @@
 
 import Foundation
 import SwiftUI
-import Speech
 import WebKit
 import AVKit
 
@@ -326,7 +325,6 @@ struct PlayerView: View {
                                 .onAppear {
                                     if forceRedraw { forceRedraw = false }
                                 }
-                            TranscriptView()
                             PlayerFileView()
                             Spacer(minLength: 20)
                         }.opacity(1.0 - fader(proxy.size.height))

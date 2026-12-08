@@ -32,8 +32,6 @@ import Foundation
 import AVKit
 import AVFoundation
 import MediaPlayer
-import Speech
-import NaturalLanguage
 import SwiftData
 
 
@@ -68,7 +66,6 @@ import SwiftData
     private var timeObserverToken: Any?
     private var file:PodcastFile?
     private var subscriptions:Subscriptions?
-    private var transcriber:Transcriber?
     private var downloads:Downloads?
     
     init() {
@@ -100,15 +97,10 @@ import SwiftData
     }
     
     // Wire up helper objects that don't transfer from the SwiftUI environment
-    func setup(subscriptions:Subscriptions?, transcriber:Transcriber?, file:PodcastFile?, downloads:Downloads?) {
+    func setup(subscriptions:Subscriptions?,  file:PodcastFile?, downloads:Downloads?) {
         self.subscriptions = subscriptions
-        self.transcriber = transcriber
         
-        if let s = subscriptions, let t = transcriber {
-            t.setup(subscriptions: s)
-        }
-        
-        self.file = file
+         self.file = file
         self.downloads = downloads
         Task {
             // Delay just enough for view tree to be complete and trigger the setPodcast change
@@ -128,7 +120,6 @@ import SwiftData
     func reset() {
         objectWillChange.send()
         currentPodcast = nil
-        transcriber?.reset()
         title = ""
         secondsLeft = 0.0
         progress = 0.0
@@ -160,8 +151,6 @@ import SwiftData
             }
         }
         UserDefaults.standard.set(podcast.audio, forKey: "currentPodcast")
-        transcriber?.reset()
-        _ = transcriber?.load(podcast.fullLocalUrl(.audio), title: podcast.title, desc: podcast.desc, episodeAudioURL: podcast.audio)
         setupChapters()
         startPlaying()
         return true
