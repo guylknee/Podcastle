@@ -29,23 +29,17 @@
 		B8752DEE2DD3B8CF00189AAC /* OnboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8752DED2DD3B8CF00189AAC /* OnboardView.swift */; };
 		B8752DF02DD65A1B00189AAC /* TipJarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8752DEF2DD65A1B00189AAC /* TipJarView.swift */; };
 		B8752DF22DD65A4700189AAC /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8752DF12DD65A4700189AAC /* TipJar.swift */; };
-		B87E48BD2A72E32B002D1E95 /* Transcriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87E48BC2A72E32B002D1E95 /* Transcriber.swift */; };
-		B8AF8D5B2ADEAD20008E7974 /* sampletranscript.json in Resources */ = {isa = PBXBuildFile; fileRef = B8AF8D5A2ADEAD20008E7974 /* sampletranscript.json */; };
 		B8AF8D5D2AE6D71A008E7974 /* PodcastDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AF8D5C2AE6D71A008E7974 /* PodcastDirectory.swift */; };
 		B8B6166E2AFD537B00297170 /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B6166D2AFD537B00297170 /* LogView.swift */; };
 		B8B616702AFEAC9900297170 /* Print.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B6166F2AFEAC9900297170 /* Print.swift */; };
 		B8B616722B078AF000297170 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B616712B078AF000297170 /* FeedbackView.swift */; };
 		B8B616762B0CB3EC00297170 /* ManagePodcastsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B616752B0CB3EC00297170 /* ManagePodcastsView.swift */; };
-		B8CAFE022E1234AB00CAFE02 /* CarPlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CAFE012E1234AB00CAFE01 /* CarPlayController.swift */; };
 		B8CC51422A4C0ACE0020F9CA /* Downloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CC51412A4C0ACE0020F9CA /* Downloads.swift */; };
 		B8EA1F9F2DD6659800EA56B2 /* PodcastleStore.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B8EA1F9E2DD6659800EA56B2 /* PodcastleStore.storekit */; };
-		B8FD223E2DBD8C2A00582C94 /* TranscriberView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FD223D2DBD8C2100582C94 /* TranscriberView.swift */; };
-		CD5B9612D1DB83C9C0F756FC /* SummarySpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B57B79299F4A1CC783435632 /* SummarySpeaker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A1C0DE012F00000000000001 /* PodcastleIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodcastleIntents.swift; sourceTree = "<group>"; };
-		B57B79299F4A1CC783435632 /* SummarySpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummarySpeaker.swift; sourceTree = "<group>"; };
 		B806BBF92D6F3E880042A18E /* Migration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Migration.swift; sourceTree = "<group>"; };
 		B806BC032D6F40090042A18E /* Directory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Directory.swift; sourceTree = "<group>"; };
 		B806BC042D6F40090042A18E /* Episode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Episode.swift; sourceTree = "<group>"; };
@@ -71,19 +65,15 @@
 		B8752DED2DD3B8CF00189AAC /* OnboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardView.swift; sourceTree = "<group>"; };
 		B8752DEF2DD65A1B00189AAC /* TipJarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarView.swift; sourceTree = "<group>"; };
 		B8752DF12DD65A4700189AAC /* TipJar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJar.swift; sourceTree = "<group>"; };
-		B87E48BC2A72E32B002D1E95 /* Transcriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcriber.swift; sourceTree = "<group>"; };
-		B8AF8D5A2ADEAD20008E7974 /* sampletranscript.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = sampletranscript.json; sourceTree = "<group>"; };
 		B8AF8D5C2AE6D71A008E7974 /* PodcastDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodcastDirectory.swift; sourceTree = "<group>"; };
 		B8B6166D2AFD537B00297170 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		B8B6166F2AFEAC9900297170 /* Print.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Print.swift; sourceTree = "<group>"; };
 		B8B616712B078AF000297170 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		B8B616752B0CB3EC00297170 /* ManagePodcastsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagePodcastsView.swift; sourceTree = "<group>"; };
-		B8CAFE012E1234AB00CAFE01 /* CarPlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayController.swift; sourceTree = "<group>"; };
 		B8CC51412A4C0ACE0020F9CA /* Downloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Downloads.swift; sourceTree = "<group>"; };
 		B8EA1F9E2DD6659800EA56B2 /* PodcastleStore.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = PodcastleStore.storekit; sourceTree = "<group>"; };
 		B8FC29092DEE166C006AFD86 /* mainscreen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mainscreen.png; sourceTree = "<group>"; };
 		B8FC290A2DEE166C006AFD86 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		B8FD223D2DBD8C2100582C94 /* TranscriberView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriberView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,12 +128,10 @@
 				A1C0DE012F00000000000001 /* PodcastleIntents.swift */,
 				B89D862B2DE6244200732403 /* View */,
 				B89D862A2DE6242A00732403 /* TipJar */,
-				B8752DEC2DD3453800189AAC /* Transcriber */,
 				B8FD223C2DBBC3EB00582C94 /* Network */,
 				B8FD223B2DBBC33300582C94 /* UI */,
 				B806BC072D6F400E0042A18E /* Database */,
 				B86906DC2C5E99BE00343237 /* MP3 File */,
-				B8CAFE002E1234AB00CAFE00 /* CarPlay */,
 				B86906DF2C5EACF500343237 /* Log */,
 				B851436B2A3116B1003ED322 /* Assets.xcassets */,
 				B8EA1F9E2DD6659800EA56B2 /* PodcastleStore.storekit */,
@@ -155,7 +143,6 @@
 		B851436D2A3116B1003ED322 /* Preview Content */ = {
 			isa = PBXGroup;
 			children = (
-				B8AF8D5A2ADEAD20008E7974 /* sampletranscript.json */,
 				B851436E2A3116B1003ED322 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
@@ -180,16 +167,6 @@
 			path = Log;
 			sourceTree = "<group>";
 		};
-		B8752DEC2DD3453800189AAC /* Transcriber */ = {
-			isa = PBXGroup;
-			children = (
-				B8FD223D2DBD8C2100582C94 /* TranscriberView.swift */,
-				B87E48BC2A72E32B002D1E95 /* Transcriber.swift */,
-				B57B79299F4A1CC783435632 /* SummarySpeaker.swift */,
-			);
-			path = Transcriber;
-			sourceTree = "<group>";
-		};
 		B89D862A2DE6242A00732403 /* TipJar */ = {
 			isa = PBXGroup;
 			children = (
@@ -210,14 +187,6 @@
 				B8B616752B0CB3EC00297170 /* ManagePodcastsView.swift */,
 			);
 			path = View;
-			sourceTree = "<group>";
-		};
-		B8CAFE002E1234AB00CAFE00 /* CarPlay */ = {
-			isa = PBXGroup;
-			children = (
-				B8CAFE012E1234AB00CAFE01 /* CarPlayController.swift */,
-			);
-			path = CarPlay;
 			sourceTree = "<group>";
 		};
 		B8FD223B2DBBC33300582C94 /* UI */ = {
@@ -267,7 +236,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1430;
-				LastUpgradeCheck = 1630;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					B85143632A3116B0003ED322 = {
 						CreatedOnToolsVersion = 14.3.1;
@@ -300,7 +269,6 @@
 				B851436F2A3116B1003ED322 /* Preview Assets.xcassets in Resources */,
 				B851436C2A3116B1003ED322 /* Assets.xcassets in Resources */,
 				B8EA1F9F2DD6659800EA56B2 /* PodcastleStore.storekit in Resources */,
-				B8AF8D5B2ADEAD20008E7974 /* sampletranscript.json in Resources */,
 				B84A36972E09930A002B9B8E /* Podcastle.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -317,7 +285,6 @@
 				B806BC062D6F40090042A18E /* Directory.swift in Sources */,
 				B8CC51422A4C0ACE0020F9CA /* Downloads.swift in Sources */,
 				B8AF8D5D2AE6D71A008E7974 /* PodcastDirectory.swift in Sources */,
-				B87E48BD2A72E32B002D1E95 /* Transcriber.swift in Sources */,
 				B86906DB2C5E33B800343237 /* PodcastFile.swift in Sources */,
 				B8B616702AFEAC9900297170 /* Print.swift in Sources */,
 				B8B6166E2AFD537B00297170 /* LogView.swift in Sources */,
@@ -332,15 +299,12 @@
 				B85143812A3D011B003ED322 /* PlayerView.swift in Sources */,
 				B8752DF02DD65A1B00189AAC /* TipJarView.swift in Sources */,
 				B85143782A379134003ED322 /* Imagery.swift in Sources */,
-				B8FD223E2DBD8C2A00582C94 /* TranscriberView.swift in Sources */,
-				CD5B9612D1DB83C9C0F756FC /* SummarySpeaker.swift in Sources */,
 				B851437A2A3A2FE9003ED322 /* Player.swift in Sources */,
 				B8752DEE2DD3B8CF00189AAC /* OnboardView.swift in Sources */,
 				B85143682A3116B0003ED322 /* PodcastleApp.swift in Sources */,
 				A1C0DE012F00000000000002 /* PodcastleIntents.swift in Sources */,
 				B82725C92A8D10E300F01ABE /* ProgressViews.swift in Sources */,
 				B851437F2A3D0083003ED322 /* SearchView.swift in Sources */,
-				B8CAFE022E1234AB00CAFE02 /* CarPlayController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -379,6 +343,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 678732K22X;
@@ -405,6 +370,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -442,6 +408,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 678732K22X;
@@ -461,6 +428,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
@@ -470,22 +438,21 @@
 		B85143732A3116B1003ED322 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Podcastle;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = Podcastle/Podcastle.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"Podcastle/Preview Content\"";
-				DEVELOPMENT_TEAM = 678732K22X;
+				DEVELOPMENT_TEAM = 2C45LMXBU3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Podcastle/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Podcastle;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "VoiceFeed transcribes podcasts and needs your permission";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -495,7 +462,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 2.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mobytestudio.VoiceFeed;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guylknee.Podcastle;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -511,22 +478,21 @@
 		B85143742A3116B1003ED322 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Podcastle;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = Podcastle/Podcastle.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"Podcastle/Preview Content\"";
-				DEVELOPMENT_TEAM = 678732K22X;
+				DEVELOPMENT_TEAM = 2C45LMXBU3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Podcastle/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Podcastle;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "VoiceFeed transcribes podcasts and needs your permission";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
@@ -536,7 +502,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 2.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mobytestudio.VoiceFeed;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guylknee.Podcastle;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
