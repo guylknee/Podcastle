@@ -265,7 +265,7 @@ struct PodcastListView: View {
                             PodcastItemView(item: item)
                             PodcastItemActionsView(item: item.episode)
                             if item.id == feed.last?.id {
-                                Spacer(minLength: 144)
+                                Spacer(minLength: kCollapsedPlayerHeight)
                             }
                         }
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
@@ -305,12 +305,12 @@ struct MainView: View {
     @EnvironmentObject var player: PodcastPlayer
     @EnvironmentObject var file: PodcastFile
     @State var showingSearch = false
-    @State var showingPlayer = true
+    @State var showingPlayer = false
     @State var showingLog = false
     @State var showingClearCacheAlert = false
     @State var showingFeedback = false
     @State var showingSubscriptions = false
-    @State private var presentationDetent = PresentationDetent.height(144.0)
+    @State private var presentationDetent = PresentationDetent.large
     @State var themeColor = Color.clear
     @State var title = "Podcastle"
     // The player sits beside the list (ArrangementView) only on an open iPhone Duo with
@@ -336,18 +336,21 @@ struct MainView: View {
                     .modifier(presentations)
                 } else {
                     podcastList
+                        // A sheet below full height floats inset from the screen edges, so the
+                        // collapsed player is a plain strip pinned to the bottom instead.
+                        .overlay(alignment: .bottom) {
+                            CollapsedPlayerBar {
+                                showingPlayer = true
+                            }
+                        }
+                        .modifier(presentations)
                         .sheet(isPresented:$showingPlayer) {
-                            // Presented from inside the player sheet: presenting from the NavigationStack
-                            // alongside this sheet stopped the sheet from appearing.
                             PlayerView(themeColor:$themeColor, title:$title, detent:$presentationDetent)
-                                .presentationDetents ([.large, .height(144)], selection:$presentationDetent)
+                                .presentationDetents ([.large], selection:$presentationDetent)
                                 .presentationBackground(.black)
-                                .presentationBackgroundInteraction(.enabled)
                                 .presentationDragIndicator(.visible)
-                                .interactiveDismissDisabled()
                                 .environmentObject(player)
                                 .environmentObject(file)
-                                .modifier(presentations)
                         }
                 }
             }
@@ -452,6 +455,32 @@ private struct HingeDetector: ViewModifier {
         } else {
             content
         }
+    }
+}
+
+// The collapsed player: a thin black strip running to the very bottom of the screen.
+// Tapping it or swiping up opens the full player.
+private struct CollapsedPlayerBar: View {
+    let open: () -> Void
+
+    var body: some View {
+        Capsule()
+            .fill(.white.opacity(0.5))
+            .frame(width: 36, height: 5)
+            .frame(maxWidth: .infinity, minHeight: kCollapsedPlayerHeight)
+            .background(Color.black.ignoresSafeArea(edges: .bottom))
+            .contentShape(Rectangle())
+            .onTapGesture(perform: open)
+            .gesture(
+                DragGesture(minimumDistance: 10)
+                    .onEnded { value in
+                        if value.translation.height < 0 { open() }
+                    }
+            )
+            .accessibilityElement()
+            .accessibilityLabel("Player")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { open() }
     }
 }
 

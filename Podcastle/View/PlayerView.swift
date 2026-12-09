@@ -332,7 +332,8 @@ struct PlayerView: View {
                         .frame(height: proxy.size.height <= 144 ? 0 : nil, alignment: .top)
                         .clipped()
                     }
-                    if proxy.size.height <= 144 {
+                    // Hidden in the thin collapsed strip; it only appears while dragging up.
+                    if proxy.size.height <= 144 && proxy.size.height > kCollapsedPlayerHeight * 2 {
                         VStack(alignment:.center) {
                             HStack {
                                 Text("\(player.title)").font(.body).padding().lineLimit(1).foregroundColor(.white)

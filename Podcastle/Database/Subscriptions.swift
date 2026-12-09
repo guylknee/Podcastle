@@ -132,7 +132,20 @@ struct SiriEpisodeInfo: Sendable {
             return candidate.secondsLeft() >= 60
         }
     }
-
+    
+    func mostOldUnplayedDownloadedEpisode(excluding episode: Episode?) -> Episode? {
+        guard let episodes = try? context.fetch(FetchDescriptor<Episode>(sortBy: [SortDescriptor(\Episode.date, order: .reverse)])) else {
+            return nil
+        }
+        let excludedID = episode?.persistentModelID
+        return episodes.first { candidate in
+            guard candidate.persistentModelID != excludedID else { return false }
+            guard let audioURL = candidate.fullLocalUrl(.audio),
+                  FileManager.default.fileExists(atPath: audioURL.path) else { return false }
+            return candidate.secondsLeft() >= 60
+        }
+    }
+    
     /// Loads episodes grouped by directory.
     func loadFeed() -> [GroupedEpisodeList] {
         let descriptor = FetchDescriptor<Episode>(sortBy: [SortDescriptor(\Episode.date, order: .reverse)])
@@ -258,11 +271,29 @@ struct SiriEpisodeInfo: Sendable {
             if success {
                 let parser = PodcastParser()
                 let items = await parser.parseRSSFeed(d)
-                let inserted = await merge(d, episodes: Array(items.prefix(10)), deferRefresh: false)
+                // Keep the 10 latest, plus the feed's oldest episode so it can be downloaded too.
+                var toMerge = Array(items.prefix(10))
+                if let oldest = items.min(by: { $0.date < $1.date }),
+                   !toMerge.contains(where: { $0.audio == oldest.audio }) {
+                    toMerge.append(oldest)
+                }
+                let inserted = await merge(d, episodes: toMerge, deferRefresh: true)
                 if inserted.isEmpty {
                     print("Feed for '\(d.name)' parsed with no usable episodes")
                     d.fetchFailed = true
                     _ = saveAndRefresh()
+                } else {
+                    _ = saveAndRefresh()
+                    // Download both the newest and the oldest episode.
+                    var toDownload: [Episode] = []
+                    if let newest = inserted.max(by: { $0.date < $1.date }) {
+                        toDownload.append(newest)
+                    }
+                    if let oldest = inserted.min(by: { $0.date < $1.date }),
+                       !toDownload.contains(where: { $0.audio == oldest.audio }) {
+                        toDownload.append(oldest)
+                    }
+                    await downloads.checkForDownloads(toDownload)
                 }
             } else {
                 print("Feed download returned false for '\(d.name)'")
@@ -451,6 +482,9 @@ struct SiriEpisodeInfo: Sendable {
                     let parser = PodcastParser()
 
                     let items = await parser.parseRSSFeed(p)
+                    
+                    // GUY CHANGED THIS   items.prefix(10)
+                    
                     let inserted = await merge(p, episodes:Array(items.prefix(10)), deferRefresh: true)
                     if emptyBefore.contains(p.persistentModelID) {
                         // First fetch for this podcast: download only the latest episode.

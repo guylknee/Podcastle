@@ -35,6 +35,8 @@ public let kAppRefreshIdentifier = "com.mobyte.voicefeed.Refresh"
 public let kBackgroundIdentifier = "com.mobyte.voicefeed.backgroundDownload"
 // "Continue Playing" in the More menu: auto-advance to the next unplayed episode.
 public let kContinuePlayingEnabledKey = "continuePlayingEnabled"
+// Height of the collapsed player sheet: a thin strip, just enough to grab and drag up.
+public let kCollapsedPlayerHeight = 24.0
 @MainActor public var kScreenScale = 2.0
 
 @main
