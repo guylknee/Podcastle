@@ -271,8 +271,10 @@ struct SiriEpisodeInfo: Sendable {
             if success {
                 let parser = PodcastParser()
                 let items = await parser.parseRSSFeed(d)
+                
                 // Keep the 10 latest, plus the feed's oldest episode so it can be downloaded too.
                 var toMerge = Array(items.prefix(10))
+                
                 if let oldest = items.min(by: { $0.date < $1.date }),
                    !toMerge.contains(where: { $0.audio == oldest.audio }) {
                     toMerge.append(oldest)
